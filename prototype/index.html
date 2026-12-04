@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DXF Area Report: static prototype</title>
+  <style>
+    :root { --fg: #1a1c1e; --muted: #5f6368; --line: #d6d9dd; --bg: #f6f7f8; --accent: #1f4fd1; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+    .notice { border: 1px solid var(--line); background: #fff; padding: 16px; border-radius: 6px; }
+    ul { padding: 0; list-style: none; display: grid; gap: 8px; }
+    a.screen { display: block; min-height: 44px; padding: 12px 16px; background: #fff; border: 1px solid var(--line);
+      border-radius: 6px; color: var(--accent); text-decoration: none; }
+    a.screen:focus, a.screen:hover { outline: 2px solid var(--accent); }
+    p.small { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>DXF Area Report: static prototype</h1>
+  <p class="notice"><strong>Static prototype generated in Google Stitch from a written brief.</strong>
+    Sample data only. It computes nothing: the real calculation will live in a tested back end
+    (see <a href="../docs/PRD.md">the spec</a>).</p>
+  <ul>
+    <li><a class="screen" href="stitch-export/dxf_area_report_empty_state/code.html">1. Empty state: drop a DXF</a></li>
+    <li><a class="screen" href="stitch-export/dxf_area_report_loading_state/code.html">2. Loading state</a></li>
+    <li><a class="screen" href="stitch-export/dxf_area_report_results/code.html">3. Results (sample data)</a></li>
+    <li><a class="screen" href="stitch-export/dxf_area_report_unitless_drawing/code.html">4. Results for a unitless drawing</a></li>
+    <li><a class="screen" href="stitch-export/dxf_area_report_error_states/code.html">5. Error states (415 / 422 / 413)</a></li>
+  </ul>
+  <p class="small">The generated screens are kept unmodified as reference. They load Tailwind's CDN and Google Fonts, so
+    open them with a network connection. What we kept and rejected is recorded in
+    <a href="../docs/prototype-brief.md">docs/prototype-brief.md</a> §5–6.</p>
+</main>
+</body>
+</html>

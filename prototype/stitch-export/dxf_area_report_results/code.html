@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DXF Area Report — Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8E7F3',
+        'light-on-secondary-container': '#1A1B23',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E8EAEE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E6E8ED',
+        'light-surface-container-highest': '#DCE0E6',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E6E8ED',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#D0D4DC',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Libre Franklin"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'row-expand': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'row-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'row-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1040px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">square_foot</span>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">DXF Area Report</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ASCII DXF · max 5 MB</span>
+      </div>
+    </header>
+
+    <main class="max-w-[1040px] w-full mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col gap-5">
+      <!-- COMPONENT: banner-info -->
+      <div role="region" aria-label="Sample data notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-center gap-3 w-full px-4 py-3 rounded bg-light-surface-container-high border border-light-outline text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface shrink-0" aria-hidden="true">info</span>
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">SAMPLE DATA, not computed</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">description</span>
+          <h1 class="font-mono text-mono-md text-light-on-surface truncate" data-design-text-token="mono-md">floor-plan-level-02.dxf</h1>
+        </div>
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Load another file</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3">
+        <!-- Units bar -->
+        <div class="flex items-center gap-3 px-4 py-3 rounded bg-light-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">straighten</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Drawing units: metres (INSUNITS 6)</span>
+        </div>
+
+        <!-- Notes bar -->
+        <div class="flex items-center gap-3 px-4 py-3 rounded bg-light-surface-container border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">notes</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Overlapping shapes are summed, not merged. Holes are not subtracted.</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: table-standard -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface border border-light-outline-variant rounded-md">
+        <table class="w-full border-collapse text-left min-w-[640px]">
+          <thead>
+            <tr class="bg-light-surface-container border-b border-light-outline-variant">
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant">
+                <span data-design-text-token="label-sm">Layer</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-sm">Area (drawing units²)</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-sm">Area (m²)</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-sm">Shapes counted</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-sm">Shapes skipped</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <!-- ROOMS -->
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface">
+                <span data-design-text-token="mono-md">ROOMS</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">84.60</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">84.60</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">6</span>
+              </td>
+              <td class="px-4 py-1.5 text-right">
+                <button type="button" aria-expanded="true" aria-controls="skip-rooms" onclick="toggleBreakdown(&#39;skip-rooms&#39;, this)" class="inline-flex items-center justify-end gap-1.5 min-h-[44px] px-2.5 rounded font-mono text-mono-md text-light-primary hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer tabular-nums">
+                  <span data-design-text-token="mono-md">3</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_less</span>
+                </button>
+              </td>
+            </tr>
+            <tr id="skip-rooms" class="bg-light-surface-container-low">
+              <td colspan="5" class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">
+                <span class="font-label text-label-sm text-light-on-surface mr-2" data-design-text-token="label-sm">Skipped breakdown:</span>
+                <span data-design-text-token="body-sm">Open shape: 1, Curved segment: 2</span>
+              </td>
+            </tr>
+
+            <!-- ZONES -->
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface">
+                <span data-design-text-token="mono-md">ZONES</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">150.00</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">150.00</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">2</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">
+                <span data-design-text-token="mono-md">0</span>
+              </td>
+            </tr>
+
+            <!-- WALLS -->
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface">
+                <span data-design-text-token="mono-md">WALLS</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">0.00</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">0.00</span>
+              </td>
+              <td class="px-4 py-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="mono-md">0</span>
+              </td>
+              <td class="px-4 py-1.5 text-right">
+                <button type="button" aria-expanded="true" aria-controls="skip-walls" onclick="toggleBreakdown(&#39;skip-walls&#39;, this)" class="inline-flex items-center justify-end gap-1.5 min-h-[44px] px-2.5 rounded font-mono text-mono-md text-light-primary hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer tabular-nums">
+                  <span data-design-text-token="mono-md">42</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_less</span>
+                </button>
+              </td>
+            </tr>
+            <tr id="skip-walls" class="bg-light-surface-container-low">
+              <td colspan="5" class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">
+                <span class="font-label text-label-sm text-light-on-surface mr-2" data-design-text-token="label-sm">Skipped breakdown:</span>
+                <span data-design-text-token="body-sm">Unsupported type (LINE): 42</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleBreakdown(rowId, btn) {
+      var row = document.getElementById(rowId);
+      if (!row) return;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      row.classList.toggle('hidden', expanded);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = expanded ? 'expand_more' : 'expand_less';
+      }
+    }
+  </script>
+
+
+</body></html>

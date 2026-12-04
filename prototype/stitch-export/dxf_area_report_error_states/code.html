@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DXF Area Report — Error States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8E7F3',
+        'light-on-secondary-container': '#1A1B23',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E8EAEE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E6E8ED',
+        'light-surface-container-highest': '#DCE0E6',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E6E8ED',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#D0D4DC',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Libre Franklin"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'row-expand': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'row-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'row-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1040px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">square_foot</span>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">DXF Area Report</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ASCII DXF · max 5 MB</span>
+      </div>
+    </header>
+
+    <main class="max-w-[1040px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">File validation errors</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Files that fail format, structural, or size checks are rejected without modification.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 max-w-2xl w-full">
+        <!-- Variant 1: Not an ASCII DXF file -->
+        <section aria-label="Binary DXF rejection" class="bg-light-surface border border-light-outline-variant rounded-md p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">plan-binary.dxf · 1.8 MB</span>
+          </div>
+          <!-- COMPONENT: banner-error-format -->
+          <div role="alert" aria-label="Error banner" data-component-id="banner-error-format" data-component-type="banner" data-component-variant="error" class="flex items-start gap-3 w-full px-4 py-3.5 rounded bg-light-error-container border border-light-error text-light-on-error-container">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-label text-label-lg text-light-on-error-container" data-design-text-token="label-lg">Not an ASCII DXF file</h2>
+              <p class="font-body text-body-sm text-light-on-error-container" data-design-text-token="body-sm">Save the drawing as ASCII DXF in AutoCAD and upload again.</p>
+            </div>
+          </div>
+          <div class="flex justify-start">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Choose another .dxf file</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Variant 2: Drawing has structural errors -->
+        <section aria-label="Structural error rejection" class="bg-light-surface border border-light-outline-variant rounded-md p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">corrupted-section.dxf · 940 KB</span>
+          </div>
+          <!-- COMPONENT: banner-error-structure -->
+          <div role="alert" aria-label="Error banner" data-component-id="banner-error-structure" data-component-type="banner" data-component-variant="error" class="flex items-start gap-3 w-full px-4 py-3.5 rounded bg-light-error-container border border-light-error text-light-on-error-container">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-label text-label-lg text-light-on-error-container" data-design-text-token="label-lg">Drawing has structural errors and was rejected, not repaired</h2>
+              <p class="font-body text-body-sm text-light-on-error-container" data-design-text-token="body-sm">Run AUDIT or RECOVER in AutoCAD, re-export as ASCII DXF, and upload again.</p>
+            </div>
+          </div>
+          <div class="flex justify-start">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Choose another .dxf file</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Variant 3: File too large -->
+        <section aria-label="File size limit rejection" class="bg-light-surface border border-light-outline-variant rounded-md p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">campus-masterplan.dxf · 8.4 MB</span>
+          </div>
+          <!-- COMPONENT: banner-error-size -->
+          <div role="alert" aria-label="Error banner" data-component-id="banner-error-size" data-component-type="banner" data-component-variant="error" class="flex items-start gap-3 w-full px-4 py-3.5 rounded bg-light-error-container border border-light-error text-light-on-error-container">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-label text-label-lg text-light-on-error-container" data-design-text-token="label-lg">File too large (max 5 MB)</h2>
+              <p class="font-body text-body-sm text-light-on-error-container" data-design-text-token="body-sm">Purge unused blocks or split the drawing into smaller floor plan files.</p>
+            </div>
+          </div>
+          <div class="flex justify-start">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Choose another .dxf file</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
